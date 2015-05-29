@@ -4,7 +4,7 @@
 
 DigitimateSharp is a C# client for [digitimate](https://github.com/digitimate/digitimate), the legitimately easiest way to verify user's mobile numbers via SMS in two easy steps.
 
-## Easy Use
+## Easy To Use
 Verifying a user's mobile number via SMS is so easy it only requires two steps
 ```C#
 // Create a new Digitimate validator
