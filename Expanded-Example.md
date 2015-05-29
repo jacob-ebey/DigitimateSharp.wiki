@@ -1,5 +1,3 @@
-## Expanded example
-
 ```C#
 /// <summary>
 /// Used as the email for the digitimate session.
@@ -18,19 +16,18 @@ async bool VerifyNumber(string mobileNumber)
 	// Create a new Digitimate validator
 	Digitimate validator = new Digitimate(DEVELOPER_EMAIL);
 	
-	// Send the code and once the task completes
+	// Send the code
 	Result sendResult = await validator.SendCodeAsync(mobileNumber);
 
-	// Check to see if there were any issues
+	// Check to see if there were any issues sending the code
     if (!sendResult.OperationSuccessful) 
     	return false;
 
-    // Ask for the code from the user and validate it against
-    // the server
+    // Ask for the code from the user and validate it against the server
     CheckCodeResult checkResult = 
-    	await validator.CheckCodeAsync(phoneNumber, AskForCodeSendToPhone())
+    	await validator.CheckCodeAsync(phoneNumber, AskForCodeSendToPhone());
 
-    // Check to see if the check was successful
+    // Check to see if there were any issues validating the code
     if (!checkResult.OperationSuccessful)
     	return false;
 
